@@ -1,0 +1,9 @@
+module
+
+public import MinimalFactorizationTrajectories.Basic
+public import MinimalFactorizationTrajectories.Trees
+public import MinimalFactorizationTrajectories.Trajectories
+public import MinimalFactorizationTrajectories.Laws
+public import MinimalFactorizationTrajectories.Duality
+public import MinimalFactorizationTrajectories.Statements
+public import MinimalFactorizationTrajectories.StatementsSupplement

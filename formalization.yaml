@@ -1,0 +1,235 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Trajectories in random minimal transposition factorizations
+  description: >-
+    Lean 4 formalization of every numbered statement, except Example 2.5 and
+    Remark 2.7, of "Trajectories in random minimal transposition factorizations"
+    by Valentin Féray and Igor Kortchemski. For a uniform minimal factorization of
+    the cycle (1 2 ... n) into n − 1 transpositions, the trajectories of the
+    points converge locally, after time rescaling, to explicit integer-valued
+    step functions read on Kesten's tree with Poisson(1) offspring and i.i.d.
+    uniform edge labels (Theorem 1.1). Consequences: the numbers of transpositions
+    containing a point and of moves of its trajectory converge to independent
+    1 + Poisson(1) variables, the trajectory of 1 stays positive with probability
+    tending to 1 − 1/e, and an explicit limit law for neighbouring points
+    (Corollary 1.2); a finite-n symmetry of these statistics (Theorem 1.3); the
+    local convergence of the labelled trees (Theorem 2.12); and the Goulden–Yong
+    duality exchanging the two statistics (Lemma 4.1, Theorem 4.2). Conjecture 1.4
+    is stated without proof.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60C05, 05C05, 05A05, 60F17]
+sources:
+  - title: Trajectories in random minimal transposition factorizations
+    authors: [Valentin Féray, Igor Kortchemski]
+    id: arXiv:1810.07586v2
+    type: paper
+    location: https://arxiv.org/abs/1810.07586v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as ALEA Lat. Am. J. Probab. Math. Stat. 16 (2019), 759–785,
+      doi:10.30757/ALEA.v16-27, with the same numbering of results. The paper is
+      not redistributed in this repository and is not covered by the code
+      license. No statement needed a correction; FORMALIZATION_REPORT.md notes
+      that the limit in Corollary 3.1 as printed is degenerate.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.1, commit 36f785f75a74ebbe35231a7976e0c8d97f70fdc8.
+      It supplies plane and locally finite trees, Kesten's tree, edge marks, the
+      Find and OFind explorations, pointed shapes and their local topology,
+      minimal factorizations and the Skorokhod space. The Challenge restates the
+      definitions it needs with Mathlib imports only.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and restated in
+    MinimalFactorizationTrajectoriesChallenge.lean under the namespace
+    MinimalFactorizationTrajectories.Interface, are Theorem 1.1 (two forms, and
+    the càdlàg property of the rescaled finite paths), Corollary 1.2 (i)–(iv),
+    Theorem 1.3, the definition of Conjecture 1.4, Corollaries 3.1 (as printed
+    and unscaled) and 3.2, Lemma 4.1, Theorem 4.2 and identity (4.1). The
+    Challenge imports only Mathlib and restates every definition these
+    statements reach. Its deliberate holes, excluded from the counts below, are
+    these statements, construction facts and instances used inside definitions,
+    and the metric space instance of the Skorokhod space D 1 ℝ, whose distance
+    is fixed to the J1 distance by the additional compared theorem
+    BGW.Skorokhod.dist_eq_j1Dist. The Section 2 results (Propositions 2.1–2.4,
+    Lemmas 2.6, 2.8, 2.10, 2.11, Corollary 2.9, Theorem 2.12) are proved in
+    MinimalFactorizationTrajectories/Statements.lean and StatementsSupplement.lean
+    and checked by CI, but not compared. Example 2.5 and Remark 2.7 are not
+    formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MinimalFactorizationTrajectories.theorem_1_1
+      file: MinimalFactorizationTrajectories/Statements.lean
+      comparator_config: comparator.json
+    - declaration: MinimalFactorizationTrajectories.corollary_1_2_i
+      file: MinimalFactorizationTrajectories/Statements.lean
+      comparator_config: comparator.json
+    - declaration: MinimalFactorizationTrajectories.corollary_1_2_ii
+      file: MinimalFactorizationTrajectories/Statements.lean
+      comparator_config: comparator.json
+    - declaration: MinimalFactorizationTrajectories.corollary_1_2_iii
+      file: MinimalFactorizationTrajectories/Statements.lean
+      comparator_config: comparator.json
+    - declaration: MinimalFactorizationTrajectories.corollary_1_2_iv
+      file: MinimalFactorizationTrajectories/Statements.lean
+      comparator_config: comparator.json
+    - declaration: MinimalFactorizationTrajectories.theorem_1_3
+      file: MinimalFactorizationTrajectories/Statements.lean
+      comparator_config: comparator.json
+    - declaration: MinimalFactorizationTrajectories.theorem_4_2
+      file: MinimalFactorizationTrajectories/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, deepseek/deepseek-v4.1-flash, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.3-astra, gemini-4-carbon]
+      framework: Claude Code coordinator with Claude subagents, and DeepSeek and Kimi (through Open Math OS), GPT and Gemini workers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.1. Statements
+        were drafted by the coordinator, read back blind and audited by agents,
+        and approved before proof work, then fixed; every proof was checked
+        against them, and substantial proofs were re-audited by a reviewer from a
+        model family other than their author's.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper except remarks and
+        examples, preserving hypotheses, quantifiers and boundary cases; prove
+        each result against its fixed statement.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    No statement is changed from the paper. Theorem 1.1 is stated with an
+    explicit limit (the trajectories read on Kesten's tree), which also asserts
+    the boundary values X_i(0) = i, X_i(1) = i + 1 and the step structure, and in
+    the paper's existential form. The limiting trajectories are defined through
+    the Find sweep for every i; the paper uses the OFind sweep for i ≤ 0, and the
+    two agree almost surely (not stated separately). Theorem 1.3 is stated for
+    every k ≥ 1, with points read modulo n. Theorem 4.2 is stated for every
+    factorization dual to F; Lemma 4.1 gives exactly one. The dual tree of
+    Section 4 is defined combinatorially, by the chords separating boundary arcs,
+    not as a planar drawing; the equivalence is explained in
+    FORMALIZATION_REPORT.md, not formalized. Lemma 2.11 is stated in its
+    non-plane case and, through finite balls, in its plane case. Corollary 3.1 is
+    stated as printed; its limit is degenerate, and an unscaled form is also
+    proved. Identity (4.1) is proved as an additional result.
+review:
+  status: agent-audited; statements approved before proof work, by two independent agent reviewers with the author's later ratification, or by the author; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - Claude Sonnet 5.5 statement, read-back, interface and proof re-audit agents
+    - GPT-6.2 Sol statement audit
+    - GPT-6.3 Astra statement review
+    - Gemini 4 Carbon statement review
+  notes: >-
+    The central statements had blind read-backs, and every section had a
+    statement audit. The 23 declarations of Statements.lean were approved before
+    proof work, in December 2026, by GPT-6.3 Astra and Gemini 4 Carbon, each
+    blind and separately, while the author was away (provisional approval); the
+    author ratified these approvals in December 2026, after the proofs were
+    complete. The three declarations of StatementsSupplement.lean (Lemma 2.11 in
+    two cases, identity (4.1)) were approved by the author before proof work on
+    them. The Challenge and Solution were reviewed against the paper by a Claude
+    Sonnet agent.
+alignment:
+  namespace: MinimalFactorizationTrajectories
+  statements:
+    - source: Theorem 1.1
+      lean: MinimalFactorizationTrajectories.theorem_1_1, MinimalFactorizationTrajectories.theorem_1_1_exists, MinimalFactorizationTrajectories.isCadlag_finitePathFun
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+      note: Explicit limit on Kesten's tree, and the paper's existential form.
+    - source: Corollary 1.2
+      lean: MinimalFactorizationTrajectories.corollary_1_2_i, MinimalFactorizationTrajectories.corollary_1_2_ii, MinimalFactorizationTrajectories.corollary_1_2_iii, MinimalFactorizationTrajectories.corollary_1_2_iv
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Theorem 1.3
+      lean: MinimalFactorizationTrajectories.theorem_1_3
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+      note: For every k ≥ 1, points read modulo n.
+    - source: Conjecture 1.4
+      lean: MinimalFactorizationTrajectories.Conjecture_1_4
+      module: MinimalFactorizationTrajectories.Statements
+      status: stated
+      note: A Prop, not proved.
+    - source: Proposition 2.1
+      lean: MinimalFactorizationTrajectories.proposition_2_1
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Proposition 2.2
+      lean: MinimalFactorizationTrajectories.proposition_2_2
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Proposition 2.3
+      lean: MinimalFactorizationTrajectories.proposition_2_3
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Proposition 2.4
+      lean: MinimalFactorizationTrajectories.proposition_2_4
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Lemma 2.6
+      lean: MinimalFactorizationTrajectories.lemma_2_6
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Lemma 2.8
+      lean: MinimalFactorizationTrajectories.lemma_2_8
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Corollary 2.9
+      lean: MinimalFactorizationTrajectories.corollary_2_9
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Lemma 2.10
+      lean: MinimalFactorizationTrajectories.lemma_2_10
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Lemma 2.11
+      lean: MinimalFactorizationTrajectories.lemma_2_11, MinimalFactorizationTrajectories.lemma_2_11_plane
+      module: MinimalFactorizationTrajectories.StatementsSupplement
+      status: proved
+      note: Non-plane case, and plane case through finite balls.
+    - source: Theorem 2.12
+      lean: MinimalFactorizationTrajectories.theorem_2_12
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Corollary 3.1
+      lean: MinimalFactorizationTrajectories.corollary_3_1, MinimalFactorizationTrajectories.corollary_3_1_unscaled
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+      note: As printed (degenerate limit), and without the factor 1/n.
+    - source: Corollary 3.2
+      lean: MinimalFactorizationTrajectories.corollary_3_2
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+    - source: Lemma 4.1
+      lean: MinimalFactorizationTrajectories.lemma_4_1
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+      note: For the combinatorial dual tree.
+    - source: Theorem 4.2
+      lean: MinimalFactorizationTrajectories.theorem_4_2
+      module: MinimalFactorizationTrajectories.Statements
+      status: proved
+      note: For every factorization dual to F.
+    - source: Equation (4.1)
+      lean: MinimalFactorizationTrajectories.horizontal_symmetry
+      module: MinimalFactorizationTrajectories.StatementsSupplement
+      status: proved
+      note: As an identity in any commutative semiring.
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.

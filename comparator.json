@@ -1,0 +1,51 @@
+{
+  "challenge_module": "MinimalFactorizationTrajectoriesChallenge",
+  "solution_module": "MinimalFactorizationTrajectoriesSolution",
+  "theorem_names": [
+    "MinimalFactorizationTrajectories.Interface.theorem_1_1",
+    "MinimalFactorizationTrajectories.Interface.theorem_1_1_exists",
+    "MinimalFactorizationTrajectories.Interface.isCadlag_finitePathFun",
+    "MinimalFactorizationTrajectories.Interface.corollary_1_2_i",
+    "MinimalFactorizationTrajectories.Interface.corollary_1_2_ii",
+    "MinimalFactorizationTrajectories.Interface.corollary_1_2_iii",
+    "MinimalFactorizationTrajectories.Interface.corollary_1_2_iv",
+    "MinimalFactorizationTrajectories.Interface.theorem_1_3",
+    "MinimalFactorizationTrajectories.Interface.corollary_3_1",
+    "MinimalFactorizationTrajectories.Interface.corollary_3_1_unscaled",
+    "MinimalFactorizationTrajectories.Interface.corollary_3_2",
+    "MinimalFactorizationTrajectories.Interface.lemma_4_1",
+    "MinimalFactorizationTrajectories.Interface.theorem_4_2",
+    "MinimalFactorizationTrajectories.Interface.horizontal_symmetry",
+    "MinimalFactorizationTrajectories.Interface.Conjecture_1_4_eq",
+    "MinimalFactorizationTrajectories.Interface.Conjecture_1_4._proof_2",
+    "MinimalFactorizationTrajectories.Interface.Conjecture_1_4._proof_3",
+    "MinimalFactorizationTrajectories.Interface.spineStepLaw._proof_1",
+    "MinimalFactorizationTrajectories.Interface.spineStepLaw._proof_2",
+    "MinimalFactorizationTrajectories.Interface.poissonOneTreeLaw._proof_1",
+    "MinimalFactorizationTrajectories.Interface.poissonOneTreeLaw._proof_2",
+    "MinimalFactorizationTrajectories.Interface.poissonOneTreeLaw._proof_3",
+    "MinimalFactorizationTrajectories.Interface.poissonOneTreeLaw._proof_4",
+    "MinimalFactorizationTrajectories.Interface.limitTrajectory._proof_1",
+    "BGW.LocallyFinite.canonical_pruneRaw",
+    "BGW.LocallyFinite.child._proof_1",
+    "BGW.Skorokhod.instFunLikeDElemRealIccOfNat._proof_1",
+    "BGW.Skorokhod.dist_eq_j1Dist",
+    "BGW.Spine.unitIidEdgeMarkLaw._proof_1",
+    "MinimalFactorizationTrajectories.instBorelSpaceVectorSpace",
+    "MinimalFactorizationTrajectories.instBorelSpaceWindowSpace",
+    "MinimalFactorizationTrajectories.neighbourVector._proof_3",
+    "MinimalFactorizationTrajectories.signedPoint._proof_2",
+    "MinimalFactorizationTrajectories.sizeBiasedPoissonOne._proof_1",
+    "MinimalFactorizationTrajectories.toPath._proof_1",
+    "MinimalFactorizationTrajectories.uniformLaw._proof_1"
+  ],
+  "definition_names": [
+    "BGW.Skorokhod.instMetricSpace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

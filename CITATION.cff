@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Trajectories in random minimal transposition factorizations: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/minimal-factorization-trajectories
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - minimal factorizations
+  - random trees
+  - local limits
+abstract: >-
+  Lean 4 formalization of "Trajectories in random minimal transposition
+  factorizations" by Valentin Féray and Igor Kortchemski (arXiv:1810.07586v2).
+  Every numbered statement except Example 2.5 and Remark 2.7 is formalized:
+  all theorems, propositions, lemmas and corollaries are proved, and
+  Conjecture 1.4 is stated. The proofs use only the axioms propext,
+  Classical.choice and Quot.sound. Produced with AI assistance; the Lean kernel
+  checks the proofs.
+references:
+  - type: article
+    title: Trajectories in random minimal transposition factorizations
+    authors:
+      - family-names: Féray
+        given-names: Valentin
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: "ALEA Latin American Journal of Probability and Mathematical Statistics"
+    volume: 16
+    year: 2019
+    start: 759
+    end: 785
+    doi: 10.30757/ALEA.v16-27
+    url: https://doi.org/10.30757/ALEA.v16-27
