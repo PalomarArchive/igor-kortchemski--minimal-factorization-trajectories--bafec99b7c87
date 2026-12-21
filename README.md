@@ -2,9 +2,12 @@
 
 [![CI](https://github.com/igor-kortchemski/minimal-factorization-trajectories/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/minimal-factorization-trajectories/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-December 2026: a local run of the Comparator tools (statement comparison, axiom check,
-`leanchecker` and NanoDa replay) passed on the Lean sources of this release, in a clean clone with
-public dependencies. The CI badge above shows the build of the current `main`.
+December 2026: on commit `64d81dc`, the maintainer's full Palomar preflight (mode `full`, profile
+`palomar-standard-v1`, pipeline `3b141ab`) passed: Comparator accepts the Solution against the
+Challenge, and the Lean kernel, con-ron and NanoDa accept it. CI passed on that commit, and a local
+run of the Comparator tools passed in a clean clone with public dependencies. Later commits change
+documentation only. This preflight is the submitter's own check, distinct from Palomar's
+verification of a submitted commit. The CI badge above shows the build of the current `main`.
 
 Lean 4 formalization of *Trajectories in random minimal transposition factorizations* by Valentin
 Féray and Igor Kortchemski ([arXiv:1810.07586v2](https://arxiv.org/abs/1810.07586v2)), published

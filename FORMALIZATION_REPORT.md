@@ -132,7 +132,18 @@ set is the paper's Section 1, Section 3 and Section 4 results.
 - Axioms: `propext`, `Classical.choice` and `Quot.sound` only, for every declaration of
   `Statements.lean` and `StatementsSupplement.lean` (checked with `#print axioms`, and in CI).
 - No `sorry`, `admit`, `native_decide` or custom axiom in the library or the Solution.
-- Status of the checks is given in the README, with the commit each one covered.
+- Checks, December 2026, all on commit `64d81dc` (later commits change documentation only):
+  - a build with warnings as errors of the library and the Solution, the Challenge build and a
+    local run of the Comparator tools (`scripts/local_compare.py`: statement comparison, axiom
+    check, `leanchecker` and NanoDa replay), in a clean clone with public dependencies: pass;
+  - CI (`.github/workflows/lean_action_ci.yml`: build, Challenge, axioms of the 25 theorems):
+    pass;
+  - the maintainer's full Palomar preflight (`.github/workflows/palomar.yml`, mode `full`, profile
+    `palomar-standard-v1`, pipeline commit `3b141ab0924673aa660985e7c1b3ac51442e5663`): pass;
+    Comparator accepts the Solution, and the Lean kernel, con-ron and NanoDa accept it. Its only
+    warning is that the Challenge exceeds the preferred review surface of 32 KiB and 300 lines.
+    This preflight is the submitter's own check, distinct from Palomar's verification of a
+    submitted commit.
 
 ## Comparator targets and Challenge
 
@@ -164,9 +175,10 @@ coauthor of the paper.
 - **Statements.** Drafted by a Claude Opus coordinator. Before proof work they had blind read-backs
   of the four central results, statement audits of each section by Claude Sonnet agents, and an
   audit of the ten main declarations by GPT-6.2 Sol. The 23 declarations of `Statements.lean`
-  were then approved before proof work by two independent blind reviewers, GPT-6.3 Astra and
-  Gemini 4 Carbon, each approving all 23, while the author was away; the author ratified these
-  approvals after the proofs were complete. Lemma 2.11 had been rejected by one reviewer because its
+  were then approved before proof work, in December 2026, by two independent blind reviewers,
+  GPT-6.3 Astra and Gemini 4 Carbon, each approving all 23, while the author was away: these were
+  provisional approvals, which the author ratified in December 2026, after the proofs were
+  complete. Lemma 2.11 had been rejected by one reviewer because its
   plane case was missing; the author approved its two-case form and `horizontal_symmetry`, both
   proposed by GPT-6.3 Astra, before proof work on them (`StatementsSupplement.lean`).
 - **Proofs.** Written by DeepSeek V4.1 Flash and Kimi K3.1 Pro (through Open Math OS) and, where

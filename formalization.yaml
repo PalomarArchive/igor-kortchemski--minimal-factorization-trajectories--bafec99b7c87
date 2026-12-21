@@ -143,7 +143,13 @@ review:
     complete. The three declarations of StatementsSupplement.lean (Lemma 2.11 in
     two cases, identity (4.1)) were approved by the author before proof work on
     them. The Challenge and Solution were reviewed against the paper by a Claude
-    Sonnet agent.
+    Sonnet agent. Checks in December 2026, all on commit 64d81dc (later commits
+    change documentation only): a clean-clone build and a local run of the
+    Comparator tools (statement comparison, axiom check, leanchecker, NanoDa):
+    pass; CI: pass; the maintainer's full Palomar preflight (profile
+    palomar-standard-v1, pipeline 3b141ab): pass, with the Lean kernel, con-ron
+    and NanoDa accepting the Solution. That preflight is the submitter's own
+    check, distinct from Palomar's verification of a submitted commit.
 alignment:
   namespace: MinimalFactorizationTrajectories
   statements:
