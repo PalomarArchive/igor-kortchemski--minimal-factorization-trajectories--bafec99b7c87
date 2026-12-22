@@ -118,11 +118,15 @@ set is the paper's Section 1, Section 3 and Section 4 results.
 
 ## Notes on the paper's statements
 
-- **Corollary 3.1** as printed divides the signed labels of the neighbours of `1` by `n`. It is
-  true, and `corollary_3_1` states it as printed, but its limit is the zero vector of random length
-  `1 + Poisson(1)`: the signed labels stay bounded in probability. `corollary_3_1_unscaled` proves
-  the informative form, without the division, whose limit is the vector of signed labels of the
-  root's neighbours in the limiting tree. This is not an error in the paper's claim.
+- **Corollary 3.1.** The compared declaration `corollary_3_1` states convergence in distribution
+  for the vector of signed labels of the neighbours of `1` divided by `n`, as printed in the
+  paper. The compared declaration `corollary_3_1_unscaled` states that the vector without the
+  factor `1/n` also converges in distribution. Each declaration states existence of a limiting
+  probability measure. The repository proof of the unscaled result supplies the law of the
+  signed labels of the root's neighbours in the limiting Poisson(1) Kesten tree as its witness.
+  The proof of the scaled result uses the law of the zero vector with length equal to the root
+  degree of that tree, which is distributed as `1 + Poisson(1)`. Both witnesses are constructed
+  in [`Proofs/Corollary31.lean`](MinimalFactorizationTrajectories/Proofs/Corollary31.lean#L2938).
 - No numbered statement needed a correction.
 
 ## Verification and assumptions
